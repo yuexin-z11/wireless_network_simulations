@@ -11,6 +11,9 @@ provide packet-level inspection of generated PCAPs.
 | `udp-echo.cc` | Two-node wired UDP echo simulation with PCAP tracing |
 | `wifi-throughput.cc` | WiFi TCP simulation with configurable distance, data rate, and duration |
 | `tools/capture_inspect.py` | Reusable beacon and IP/Ethernet capture summaries in JSON |
+| [docs/tcp-window-dynamics.md](docs/tcp-window-dynamics.md) | TCP receive-window, slow-start, and loss measurements |
+| [data/tcp-window-sweeps.csv](data/tcp-window-sweeps.csv) | 20 sink throughput measurements with run parameters |
+| `tools/plot_cwnd.py` | Plot a TCP congestion-window trace |
 | [experiments.csv](experiments.csv) | 78 measured records with settings and source provenance |
 | [setup-ns3.sh](setup-ns3.sh) | Ubuntu dependency installation and ns-3.47 build |
 | [requirements-ubuntu.txt](requirements-ubuntu.txt) | Ubuntu packages used by setup |
@@ -124,6 +127,11 @@ destination and counts its source IP and Ethernet MAC combinations. An Ethernet
 source is `null` when the capture does not contain an Ethernet header.
 
 ## Recorded results
+
+The [TCP window study](docs/tcp-window-dynamics.md) records how the receive
+buffer and initial slow-start threshold affect wired NewReno throughput, along
+with a packet-loss recovery trace. Its topology and traffic settings differ
+from the WiFi experiments below.
 
 All WiFi runs used ns-3.47, HtMcs4, 5 GHz, a 20 MHz channel, 800 ns guard interval,
 TCP NewReno, a 100 Mbps offered rate, large A-MPDU enabled, and RTS/CTS disabled.
